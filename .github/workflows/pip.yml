@@ -2,7 +2,7 @@ name: My First CI CD Pipeline
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "master" ] # غيّرنا دي لـ master
 
 jobs:
   build-and-test:
