@@ -1,0 +1,27 @@
+# اسم الـ Pipeline بتاعتك
+name: My First CI CD Pipeline
+
+# 1. الـ Event: امتى الـ Pipeline دي تشتغل؟
+on:
+  push:
+    branches: [ "main" ] # تشتغل أول ما أعمل push على فرع main
+
+# 2. الـ Jobs: هنعمل وظيفة سميناها "build-and-test"
+jobs:
+  build-and-test:
+    # بنقول لـ GitHub جهز لي سيرفر Linux (Ubuntu) عشان تشغل عليه الخطوات
+    runs-on: ubuntu-latest
+
+    # 3. الـ Steps: الخطوات اللي السيرفر هيعملها بالترتيب
+    steps:
+      # الخطوة الأولى: اسحب الكود بتاعي من GitHub وحطه على السيرفر ده
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # الخطوة الثانية: تجربة طباعة جملة عادية
+      - name: Say Hello
+        run: echo "Welcome to the CI/CD World! 🚀"
+
+      # الخطوة الثالثة: بنشوف نسخة الـ Docker اللي على السيرفر (تأكيد إن البيئة جاهزة)
+      - name: Check Docker Version
+        run: docker --version
